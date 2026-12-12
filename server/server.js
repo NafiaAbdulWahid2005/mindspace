@@ -35,7 +35,9 @@ const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI);
+    await mongoose.connect(process.env.MONGODB_URI, {
+  family: 4
+});
 
     console.log("MongoDB connected successfully!");
 
