@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import API_URL from "../api";
 
 function OverviewCards() {
   const { token } = useAuth();
@@ -17,19 +18,19 @@ function OverviewCards() {
       try {
         const [taskResponse, habitResponse, moodResponse, focusResponse] =
           await Promise.all([
-            fetch("http://localhost:5000/api/tasks", {
+            fetch(`${API_URL}/api/tasks`, {
               headers: { Authorization: `Bearer ${token}` }
             }),
 
-            fetch("http://localhost:5000/api/habits", {
+            fetch(`${API_URL}/api/habits`, {
               headers: { Authorization: `Bearer ${token}` }
             }),
 
-            fetch("http://localhost:5000/api/mood", {
+            fetch(`${API_URL}/api/mood`, {
               headers: { Authorization: `Bearer ${token}` }
             }),
 
-            fetch("http://localhost:5000/api/focus", {
+            fetch(`${API_URL}/api/focus`, {
               headers: { Authorization: `Bearer ${token}` }
             })
           ]);

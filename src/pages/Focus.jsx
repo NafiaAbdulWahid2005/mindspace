@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import API_URL from "../api";
 
 function Focus() {
   const { token } = useAuth();
@@ -11,7 +12,7 @@ function Focus() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const API_URL = "http://localhost:5000/api/focus";
+  const API_URL = `${API_URL}/api/focus`;
 
   // Load saved focus data from MongoDB
   useEffect(() => {

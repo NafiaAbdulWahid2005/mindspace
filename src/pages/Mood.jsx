@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import API_URL from "../api";
 
 function Mood() {
   const { token } = useAuth();
@@ -10,7 +11,7 @@ function Mood() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
-  const API_URL = "http://localhost:5000/api/mood";
+  const API_URL = `${API_URL}/api/mood`;
 
   const moods = [
     { emoji: "😊", name: "Happy" },

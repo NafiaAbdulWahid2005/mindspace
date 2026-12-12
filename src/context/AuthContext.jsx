@@ -6,6 +6,8 @@ import {
   useEffect
 } from "react";
 
+import API_URL from "../api";
+
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
@@ -18,12 +20,11 @@ export function AuthProvider({ children }) {
     return savedUser ? JSON.parse(savedUser) : null;
   });
 
-  // Fetch latest user profile from MongoDB
   useEffect(() => {
     async function fetchUserProfile() {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/profile",
+          `${API_URL}/api/auth/profile`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -59,9 +60,8 @@ export function AuthProvider({ children }) {
     }
   }, [token]);
 
-  // Login
   async function login(email, password) {
-    const response = await fetch("http://localhost:5000/api/auth/login", {
+    const response = await fetch(`${API_URL}/api/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -84,9 +84,8 @@ export function AuthProvider({ children }) {
     return data;
   }
 
-  // Register
   async function register(name, email, password) {
-    const response = await fetch("http://localhost:5000/api/auth/register", {
+    const response = await fetch(`${API_URL}/api/auth/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -109,7 +108,6 @@ export function AuthProvider({ children }) {
     return data;
   }
 
-  // Logout
   function logout() {
     localStorage.removeItem("mindspaceToken");
     localStorage.removeItem("mindspaceUser");

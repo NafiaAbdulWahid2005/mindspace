@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import API_URL from "../api";
 
 function QuickTasks() {
   const { token } = useAuth();
@@ -10,7 +11,7 @@ function QuickTasks() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const API_URL = "http://localhost:5000/api/tasks";
+  const API_URL = `${API_URL}/api/tasks`;
 
   // Fetch tasks from MongoDB
   useEffect(() => {

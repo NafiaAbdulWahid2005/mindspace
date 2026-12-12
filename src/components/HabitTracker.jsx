@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import API_URL from "../api";
 
 function HabitTracker() {
   const { token } = useAuth();
@@ -9,7 +10,7 @@ function HabitTracker() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const API_URL = "http://localhost:5000/api/habits";
+  const API_URL = `${API_URL}/api/habits`;
 
   // Fetch habits from MongoDB
   useEffect(() => {
