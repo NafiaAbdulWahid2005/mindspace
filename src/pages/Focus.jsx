@@ -12,13 +12,13 @@ function Focus() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const API_URL = `${API_URL}/api/focus`;
+  const FOCUS_URL = `${API_URL}/api/focus`;
 
   // Load saved focus data from MongoDB
   useEffect(() => {
     async function fetchFocusData() {
       try {
-        const response = await fetch(API_URL, {
+        const response = await fetch(FOCUS_URL, {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -77,7 +77,7 @@ function Focus() {
 
     async function saveFocusData() {
       try {
-        const response = await fetch(API_URL, {
+        const response = await fetch(FOCUS_URL, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",

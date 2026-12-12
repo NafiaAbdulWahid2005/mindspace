@@ -11,13 +11,13 @@ function QuickTasks() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const API_URL = `${API_URL}/api/tasks`;
+  const TASKS_URL = `${API_URL}/api/tasks`;
 
   // Fetch tasks from MongoDB
   useEffect(() => {
     async function fetchTasks() {
       try {
-        const response = await fetch(API_URL, {
+        const response = await fetch(TASKS_URL, {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -49,7 +49,7 @@ function QuickTasks() {
     try {
       setError("");
 
-      const response = await fetch(API_URL, {
+      const response = await fetch(TASKS_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -81,7 +81,7 @@ function QuickTasks() {
     try {
       setError("");
 
-      const response = await fetch(`${API_URL}/${id}`, {
+      const response = await fetch(`${TASKS_URL}/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -113,7 +113,7 @@ function QuickTasks() {
     try {
       setError("");
 
-      const response = await fetch(`${API_URL}/${id}`, {
+      const response = await fetch(`${TASKS_URL}/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`

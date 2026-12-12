@@ -10,57 +10,67 @@ function HabitTracker() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const API_URL = `${API_URL}/api/habits`;
+  const HABITS_URL = `${API_URL}/api/habits`;
 
-  // Fetch habits from MongoDB
+  // Fetch habits
   useEffect(() => {
     async function fetchHabits() {
       try {
-        const response = await fetch(API_URL, {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(HABITS_URL, {
+          method: "GET",
           headers: {
-            Authorization: `Bearer ${token}`
-          }
+            Authorization: `Bearer ${token}`,
+          },
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-          throw new Error(data.message || "Unable to load habits.");
+          throw new Error(data.message || "Failed to load habits.");
         }
 
-        setHabits(Array.isArray(data) ? data : data.habits || []);
+        setHabits(
+          Array.isArray(data) ? data : data.habits || []
+        );
       } catch (err) {
-        setError(err.message);
+        console.error("Habit fetching error:", err);
+        setError(err.message || "Unable to load habits.");
       } finally {
         setLoading(false);
       }
     }
 
-    if (token) {
+    if (token && API_URL) {
       fetchHabits();
+    } else {
+      setLoading(false);
+      setError("Backend URL or login token is missing.");
     }
   }, [token]);
 
-  // Update habit completion in MongoDB
+  // Toggle habit completion
   async function toggleHabit(id, completed) {
     try {
       setError("");
 
-      const response = await fetch(`${API_URL}/${id}`, {
+      const response = await fetch(`${HABITS_URL}/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
-          completed: !completed
-        })
+          completed: !completed,
+        }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Unable to update habit.");
+        throw new Error(data.message || "Failed to update habit.");
       }
 
       const updatedHabit = data.habit || data;
@@ -71,10 +81,12 @@ function HabitTracker() {
         )
       );
     } catch (err) {
+      console.error("Habit update error:", err);
       setError(err.message);
     }
   }
 
+  // Calculate progress
   const completedCount = habits.filter(
     (habit) => habit.completed
   ).length;
@@ -105,7 +117,7 @@ function HabitTracker() {
               <div
                 className="progress-fill"
                 style={{ width: `${progress}%` }}
-              ></div>
+              />
             </div>
           </div>
 
@@ -118,7 +130,7 @@ function HabitTracker() {
 
                 <input
                   type="checkbox"
-                  checked={habit.completed}
+                  checked={Boolean(habit.completed)}
                   onChange={() =>
                     toggleHabit(habit._id, habit.completed)
                   }

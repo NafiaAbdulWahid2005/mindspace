@@ -11,7 +11,7 @@ function Mood() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
-  const API_URL = `${API_URL}/api/mood`;
+  const MOOD_URL = `${API_URL}/api/mood`;
 
   const moods = [
     { emoji: "😊", name: "Happy" },
@@ -25,7 +25,7 @@ function Mood() {
   useEffect(() => {
     async function fetchMood() {
       try {
-        const response = await fetch(API_URL, {
+        const response = await fetch(MOOD_URL, {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -56,7 +56,7 @@ function Mood() {
       setSaving(true);
       setMessage("");
 
-      const response = await fetch(API_URL, {
+      const response = await fetch(MOOD_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
