@@ -839,3 +839,324 @@
   margin-bottom: 0;
 }
 
+
+/* =====================================
+   GLOBAL RESPONSIVE IMPROVEMENTS
+===================================== */
+
+.app-container,
+.main-content,
+.dashboard-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+span {
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   TABLETS AND SMALL LAPTOPS
+===================================== */
+
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 25px;
+  }
+
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-card {
+    padding: 25px 20px;
+  }
+}
+
+/* =====================================
+   MOBILE AND TABLET LAYOUT
+===================================== */
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sidebar a {
+    min-width: 0;
+    padding: 11px 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebar-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sidebar-bottom button,
+  .sidebar-bottom a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: clamp(16px, 4vw, 25px);
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .header h1 {
+    font-size: clamp(21px, 4vw, 28px);
+  }
+
+  .profile {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .stat-card {
+    min-width: 0;
+    min-height: 150px;
+    padding: 22px 16px;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+  }
+
+  .task-item span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .habit-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .habit-item span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .progress-info {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .settings-card,
+  .help-card,
+  .mood-card,
+  .focus-card {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE PHONES
+===================================== */
+
+@media (max-width: 480px) {
+  .sidebar {
+    padding: 15px 12px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .sidebar nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .sidebar a {
+    font-size: 12px;
+    padding: 10px 5px;
+  }
+
+  .sidebar-bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding: 15px 12px;
+  }
+
+  .header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+
+  .profile {
+    font-size: 13px;
+  }
+
+  .overview-grid,
+  .statistics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .overview-card,
+  .stat-card {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .task-input {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .task-input input,
+  .task-input button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .task-item {
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .delete-button {
+    flex-shrink: 0;
+  }
+
+  .habit-item {
+    padding: 13px;
+  }
+
+  .mood-card,
+  .focus-card,
+  .settings-card,
+  .help-card {
+    padding: 22px 15px;
+  }
+
+  .mood-options {
+    gap: 10px;
+  }
+
+  .mood-options button {
+    flex: 1 1 100px;
+    min-width: 0;
+    padding: 15px 10px;
+  }
+
+  .timer-display {
+    font-size: clamp(40px, 13vw, 58px);
+    letter-spacing: 2px;
+  }
+
+  .timer-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .timer-buttons button {
+    flex: 1 1 100px;
+    min-width: 0;
+  }
+
+  .settings-card input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* =====================================
+   EXTRA SMALL PHONES
+===================================== */
+
+@media (max-width: 320px) {
+  .main-content {
+    padding: 12px 9px;
+  }
+
+  .sidebar {
+    padding: 12px 9px;
+  }
+
+  .sidebar a {
+    font-size: 11px;
+    padding: 9px 3px;
+  }
+
+  .header h1 {
+    font-size: 19px;
+  }
+
+  .overview-card,
+  .stat-card {
+    padding: 16px;
+  }
+
+  .timer-display {
+    font-size: 38px;
+  }
+}
